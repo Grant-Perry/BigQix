@@ -1,18 +1,16 @@
 //
-//  BixQixApp.swift
-//  BixQix
-//
-//  Created by Gp. on 12/25/26.
+//  BigQixApp.swift
+//  BigQix
 //
 
-import SwiftUI
 import SwiftData
+import SwiftUI
 
 @main
-struct BixQixApp: App {
+struct BigQixApp: App {
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
-            Item.self,
+            HighScoreEntry.self,
         ])
         let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
 

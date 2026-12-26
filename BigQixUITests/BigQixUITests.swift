@@ -1,13 +1,13 @@
 //
-//  BixQixUITests.swift
-//  BixQixUITests
+//  BigQixUITests.swift
+//  BigQixUITests
 //
 //  Created by Gp. on 12/25/26.
 //
 
 import XCTest
 
-final class BixQixUITests: XCTestCase {
+final class BigQixUITests: XCTestCase {
 
     override func setUpWithError() throws {
         // Put setup code here. This method is called before the invocation of each test method in the class.

@@ -12,37 +12,37 @@
 			containerPortal = 9B5EAA0530DF0C5B009FB4E3 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 9B5EAA0C30DF0C5B009FB4E3;
-			remoteInfo = BixQix;
+			remoteInfo = BigQix;
 		};
 		9B5EAA2730DF0C5C009FB4E3 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 9B5EAA0530DF0C5B009FB4E3 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 9B5EAA0C30DF0C5B009FB4E3;
-			remoteInfo = BixQix;
+			remoteInfo = BigQix;
 		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		9B5EAA0D30DF0C5B009FB4E3 /* BixQix.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BixQix.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		9B5EAA1C30DF0C5C009FB4E3 /* BixQixTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BixQixTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		9B5EAA2630DF0C5C009FB4E3 /* BixQixUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BixQixUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		9B5EAA0D30DF0C5B009FB4E3 /* BigQix.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BigQix.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		9B5EAA1C30DF0C5C009FB4E3 /* BigQixTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BigQixTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		9B5EAA2630DF0C5C009FB4E3 /* BigQixUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BigQixUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		9B5EAA0F30DF0C5B009FB4E3 /* BixQix */ = {
+		9B5EAA0F30DF0C5B009FB4E3 /* BigQix */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = BixQix;
+			path = BigQix;
 			sourceTree = "<group>";
 		};
-		9B5EAA1F30DF0C5C009FB4E3 /* BixQixTests */ = {
+		9B5EAA1F30DF0C5C009FB4E3 /* BigQixTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = BixQixTests;
+			path = BigQixTests;
 			sourceTree = "<group>";
 		};
-		9B5EAA2930DF0C5C009FB4E3 /* BixQixUITests */ = {
+		9B5EAA2930DF0C5C009FB4E3 /* BigQixUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = BixQixUITests;
+			path = BigQixUITests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -69,9 +69,9 @@
 		9B5EAA0430DF0C5B009FB4E3 = {
 			isa = PBXGroup;
 			children = (
-				9B5EAA0F30DF0C5B009FB4E3 /* BixQix */,
-				9B5EAA1F30DF0C5C009FB4E3 /* BixQixTests */,
-				9B5EAA2930DF0C5C009FB4E3 /* BixQixUITests */,
+				9B5EAA0F30DF0C5B009FB4E3 /* BigQix */,
+				9B5EAA1F30DF0C5C009FB4E3 /* BigQixTests */,
+				9B5EAA2930DF0C5C009FB4E3 /* BigQixUITests */,
 				9B5EAA0E30DF0C5B009FB4E3 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -79,9 +79,9 @@
 		9B5EAA0E30DF0C5B009FB4E3 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				9B5EAA0D30DF0C5B009FB4E3 /* BixQix.app */,
-				9B5EAA1C30DF0C5C009FB4E3 /* BixQixTests.xctest */,
-				9B5EAA2630DF0C5C009FB4E3 /* BixQixUITests.xctest */,
+				9B5EAA0D30DF0C5B009FB4E3 /* BigQix.app */,
+				9B5EAA1C30DF0C5C009FB4E3 /* BigQixTests.xctest */,
+				9B5EAA2630DF0C5C009FB4E3 /* BigQixUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -89,9 +89,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		9B5EAA0C30DF0C5B009FB4E3 /* BixQix */ = {
+		9B5EAA0C30DF0C5B009FB4E3 /* BigQix */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 9B5EAA2E30DF0C5C009FB4E3 /* Build configuration list for PBXNativeTarget "BixQix" */;
+			buildConfigurationList = 9B5EAA2E30DF0C5C009FB4E3 /* Build configuration list for PBXNativeTarget "BigQix" */;
 			buildPhases = (
 				9B5EAA0930DF0C5B009FB4E3 /* Sources */,
 				9B5EAA0A30DF0C5B009FB4E3 /* Frameworks */,
@@ -100,16 +100,16 @@
 			buildRules = (
 			);
 			fileSystemSynchronizedGroups = (
-				9B5EAA0F30DF0C5B009FB4E3 /* BixQix */,
+				9B5EAA0F30DF0C5B009FB4E3 /* BigQix */,
 			);
-			name = BixQix;
-			productName = BixQix;
-			productReference = 9B5EAA0D30DF0C5B009FB4E3 /* BixQix.app */;
+			name = BigQix;
+			productName = BigQix;
+			productReference = 9B5EAA0D30DF0C5B009FB4E3 /* BigQix.app */;
 			productType = "com.apple.product-type.application";
 		};
-		9B5EAA1B30DF0C5C009FB4E3 /* BixQixTests */ = {
+		9B5EAA1B30DF0C5C009FB4E3 /* BigQixTests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 9B5EAA3130DF0C5C009FB4E3 /* Build configuration list for PBXNativeTarget "BixQixTests" */;
+			buildConfigurationList = 9B5EAA3130DF0C5C009FB4E3 /* Build configuration list for PBXNativeTarget "BigQixTests" */;
 			buildPhases = (
 				9B5EAA1830DF0C5C009FB4E3 /* Sources */,
 				9B5EAA1930DF0C5C009FB4E3 /* Frameworks */,
@@ -121,16 +121,16 @@
 				9B5EAA1E30DF0C5C009FB4E3 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				9B5EAA1F30DF0C5C009FB4E3 /* BixQixTests */,
+				9B5EAA1F30DF0C5C009FB4E3 /* BigQixTests */,
 			);
-			name = BixQixTests;
-			productName = BixQixTests;
-			productReference = 9B5EAA1C30DF0C5C009FB4E3 /* BixQixTests.xctest */;
+			name = BigQixTests;
+			productName = BigQixTests;
+			productReference = 9B5EAA1C30DF0C5C009FB4E3 /* BigQixTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
-		9B5EAA2530DF0C5C009FB4E3 /* BixQixUITests */ = {
+		9B5EAA2530DF0C5C009FB4E3 /* BigQixUITests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 9B5EAA3430DF0C5C009FB4E3 /* Build configuration list for PBXNativeTarget "BixQixUITests" */;
+			buildConfigurationList = 9B5EAA3430DF0C5C009FB4E3 /* Build configuration list for PBXNativeTarget "BigQixUITests" */;
 			buildPhases = (
 				9B5EAA2230DF0C5C009FB4E3 /* Sources */,
 				9B5EAA2330DF0C5C009FB4E3 /* Frameworks */,
@@ -142,11 +142,11 @@
 				9B5EAA2830DF0C5C009FB4E3 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				9B5EAA2930DF0C5C009FB4E3 /* BixQixUITests */,
+				9B5EAA2930DF0C5C009FB4E3 /* BigQixUITests */,
 			);
-			name = BixQixUITests;
-			productName = BixQixUITests;
-			productReference = 9B5EAA2630DF0C5C009FB4E3 /* BixQixUITests.xctest */;
+			name = BigQixUITests;
+			productName = BigQixUITests;
+			productReference = 9B5EAA2630DF0C5C009FB4E3 /* BigQixUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 /* End PBXNativeTarget section */
@@ -172,7 +172,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 9B5EAA0830DF0C5B009FB4E3 /* Build configuration list for PBXProject "BixQix" */;
+			buildConfigurationList = 9B5EAA0830DF0C5B009FB4E3 /* Build configuration list for PBXProject "BigQix" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -186,9 +186,9 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				9B5EAA0C30DF0C5B009FB4E3 /* BixQix */,
-				9B5EAA1B30DF0C5C009FB4E3 /* BixQixTests */,
-				9B5EAA2530DF0C5C009FB4E3 /* BixQixUITests */,
+				9B5EAA0C30DF0C5B009FB4E3 /* BigQix */,
+				9B5EAA1B30DF0C5C009FB4E3 /* BigQixTests */,
+				9B5EAA2530DF0C5C009FB4E3 /* BigQixUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -232,18 +232,18 @@
 /* Begin PBXTargetDependency section */
 		9B5EAA1E30DF0C5C009FB4E3 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 9B5EAA0C30DF0C5B009FB4E3 /* BixQix */;
+			target = 9B5EAA0C30DF0C5B009FB4E3 /* BigQix */;
 			targetProxy = 9B5EAA1D30DF0C5C009FB4E3 /* PBXContainerItemProxy */;
 		};
 		9B5EAA2830DF0C5C009FB4E3 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 9B5EAA0C30DF0C5B009FB4E3 /* BixQix */;
+			target = 9B5EAA0C30DF0C5B009FB4E3 /* BigQix */;
 			targetProxy = 9B5EAA2730DF0C5C009FB4E3 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
-		9B5EAA2C30DF0C5C009FB4E3 /* Debug configuration for PBXProject "BixQix" */ = {
+		9B5EAA2C30DF0C5C009FB4E3 /* Debug configuration for PBXProject "BigQix" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -307,7 +307,7 @@
 			};
 			name = Debug;
 		};
-		9B5EAA2D30DF0C5C009FB4E3 /* Release configuration for PBXProject "BixQix" */ = {
+		9B5EAA2D30DF0C5C009FB4E3 /* Release configuration for PBXProject "BigQix" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -364,13 +364,13 @@
 			};
 			name = Release;
 		};
-		9B5EAA2F30DF0C5C009FB4E3 /* Debug configuration for PBXNativeTarget "BixQix" */ = {
+		9B5EAA2F30DF0C5C009FB4E3 /* Debug configuration for PBXNativeTarget "BigQix" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = KP3ZH5K2SY;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -383,26 +383,26 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.grantperry.BixQix;
+				MARKETING_VERSION = 1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.grantperry.BigQix;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
-		9B5EAA3030DF0C5C009FB4E3 /* Release configuration for PBXNativeTarget "BixQix" */ = {
+		9B5EAA3030DF0C5C009FB4E3 /* Release configuration for PBXNativeTarget "BigQix" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = KP3ZH5K2SY;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -415,135 +415,135 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.grantperry.BixQix;
+				MARKETING_VERSION = 1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.grantperry.BigQix;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
 		};
-		9B5EAA3230DF0C5C009FB4E3 /* Debug configuration for PBXNativeTarget "BixQixTests" */ = {
+		9B5EAA3230DF0C5C009FB4E3 /* Debug configuration for PBXNativeTarget "BigQixTests" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = KP3ZH5K2SY;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.grantperry.BixQixTests;
+				MARKETING_VERSION = 1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.grantperry.BigQixTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BixQix.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/BixQix";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BigQix.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/BigQix";
 			};
 			name = Debug;
 		};
-		9B5EAA3330DF0C5C009FB4E3 /* Release configuration for PBXNativeTarget "BixQixTests" */ = {
+		9B5EAA3330DF0C5C009FB4E3 /* Release configuration for PBXNativeTarget "BigQixTests" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = KP3ZH5K2SY;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.grantperry.BixQixTests;
+				MARKETING_VERSION = 1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.grantperry.BigQixTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BixQix.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/BixQix";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BigQix.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/BigQix";
 			};
 			name = Release;
 		};
-		9B5EAA3530DF0C5C009FB4E3 /* Debug configuration for PBXNativeTarget "BixQixUITests" */ = {
+		9B5EAA3530DF0C5C009FB4E3 /* Debug configuration for PBXNativeTarget "BigQixUITests" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = KP3ZH5K2SY;
 				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.grantperry.BixQixUITests;
+				MARKETING_VERSION = 1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.grantperry.BigQixUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = BixQix;
+				TEST_TARGET_NAME = BigQix;
 			};
 			name = Debug;
 		};
-		9B5EAA3630DF0C5C009FB4E3 /* Release configuration for PBXNativeTarget "BixQixUITests" */ = {
+		9B5EAA3630DF0C5C009FB4E3 /* Release configuration for PBXNativeTarget "BigQixUITests" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = KP3ZH5K2SY;
 				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.grantperry.BixQixUITests;
+				MARKETING_VERSION = 1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.grantperry.BigQixUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = BixQix;
+				TEST_TARGET_NAME = BigQix;
 			};
 			name = Release;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		9B5EAA0830DF0C5B009FB4E3 /* Build configuration list for PBXProject "BixQix" */ = {
+		9B5EAA0830DF0C5B009FB4E3 /* Build configuration list for PBXProject "BigQix" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				9B5EAA2C30DF0C5C009FB4E3 /* Debug configuration for PBXProject "BixQix" */,
-				9B5EAA2D30DF0C5C009FB4E3 /* Release configuration for PBXProject "BixQix" */,
+				9B5EAA2C30DF0C5C009FB4E3 /* Debug configuration for PBXProject "BigQix" */,
+				9B5EAA2D30DF0C5C009FB4E3 /* Release configuration for PBXProject "BigQix" */,
 			);
 			defaultConfigurationName = Release;
 		};
-		9B5EAA2E30DF0C5C009FB4E3 /* Build configuration list for PBXNativeTarget "BixQix" */ = {
+		9B5EAA2E30DF0C5C009FB4E3 /* Build configuration list for PBXNativeTarget "BigQix" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				9B5EAA2F30DF0C5C009FB4E3 /* Debug configuration for PBXNativeTarget "BixQix" */,
-				9B5EAA3030DF0C5C009FB4E3 /* Release configuration for PBXNativeTarget "BixQix" */,
+				9B5EAA2F30DF0C5C009FB4E3 /* Debug configuration for PBXNativeTarget "BigQix" */,
+				9B5EAA3030DF0C5C009FB4E3 /* Release configuration for PBXNativeTarget "BigQix" */,
 			);
 			defaultConfigurationName = Release;
 		};
-		9B5EAA3130DF0C5C009FB4E3 /* Build configuration list for PBXNativeTarget "BixQixTests" */ = {
+		9B5EAA3130DF0C5C009FB4E3 /* Build configuration list for PBXNativeTarget "BigQixTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				9B5EAA3230DF0C5C009FB4E3 /* Debug configuration for PBXNativeTarget "BixQixTests" */,
-				9B5EAA3330DF0C5C009FB4E3 /* Release configuration for PBXNativeTarget "BixQixTests" */,
+				9B5EAA3230DF0C5C009FB4E3 /* Debug configuration for PBXNativeTarget "BigQixTests" */,
+				9B5EAA3330DF0C5C009FB4E3 /* Release configuration for PBXNativeTarget "BigQixTests" */,
 			);
 			defaultConfigurationName = Release;
 		};
-		9B5EAA3430DF0C5C009FB4E3 /* Build configuration list for PBXNativeTarget "BixQixUITests" */ = {
+		9B5EAA3430DF0C5C009FB4E3 /* Build configuration list for PBXNativeTarget "BigQixUITests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				9B5EAA3530DF0C5C009FB4E3 /* Debug configuration for PBXNativeTarget "BixQixUITests" */,
-				9B5EAA3630DF0C5C009FB4E3 /* Release configuration for PBXNativeTarget "BixQixUITests" */,
+				9B5EAA3530DF0C5C009FB4E3 /* Debug configuration for PBXNativeTarget "BigQixUITests" */,
+				9B5EAA3630DF0C5C009FB4E3 /* Release configuration for PBXNativeTarget "BigQixUITests" */,
 			);
 			defaultConfigurationName = Release;
 		};
