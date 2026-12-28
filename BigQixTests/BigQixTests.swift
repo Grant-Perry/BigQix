@@ -3,6 +3,8 @@
 //  BigQixTests
 //
 
+import CoreGraphics
+import Foundation
 import Testing
 @testable import BigQix
 
@@ -123,5 +125,88 @@ struct BigQixTests {
             pf.isWalkableBorder(snapped.moved($0))
         }
         #expect(!walkableNeighbors.isEmpty)
+    }
+
+    @Test func rollingDragLocksAfter15ptNudgeAndTurns90WithoutLifting() {
+        var drag = RollingDragState()
+
+        // Touch down anywhere sets anchor without moving
+        let start = drag.update(location: CGPoint(x: 40, y: 80))
+        #expect(start == .init(direction: nil, didTurn90: false))
+
+        // Small jitter under 15pt stays idle
+        let jitter = drag.update(location: CGPoint(x: 50, y: 84))
+        #expect(jitter == .init(direction: nil, didTurn90: false))
+
+        // 15pt cardinal nudge locks RIGHT (initial lock is not a 90° turn)
+        let lockRight = drag.update(location: CGPoint(x: 55, y: 80))
+        #expect(lockRight == .init(direction: .right, didTurn90: false))
+
+        // Dragging further right with a mild 16pt thumb wobble does NOT accidentally turn
+        let wobble = drag.update(location: CGPoint(x: 110, y: 96))
+        #expect(wobble == .init(direction: .right, didTurn90: false))
+
+        // Deliberate 90° turn UP (>= 26pt perpendicular) without lifting
+        let turnUp = drag.update(location: CGPoint(x: 112, y: 60))
+        #expect(turnUp == .init(direction: .up, didTurn90: true))
+
+        // Chained 90° turn LEFT (staircase) without lifting
+        let turnLeft = drag.update(location: CGPoint(x: 84, y: 58))
+        #expect(turnLeft == .init(direction: .left, didTurn90: true))
+
+        // 180° reversal right (>= 32pt pullback) does not trigger 90° turn flag
+        let reverseRight = drag.update(location: CGPoint(x: 118, y: 58))
+        #expect(reverseRight == .init(direction: .right, didTurn90: false))
+
+        // Lift to stop resets state cleanly
+        drag.end()
+        #expect(!drag.isActive)
+        #expect(drag.lockedDirection == nil)
+    }
+
+    @MainActor
+    @Test func respawnAfterTopCenterDeathRelocatesSparxAwayAndClearsFuse() {
+        let engine = QixGameEngine()
+        engine.startNewGame()
+
+        // Place marker at top center (where old respawn logic teleported Sparx right onto the player!)
+        let topCenter = GridPoint(x: QixGameEngine.gridWidth / 2, y: 0)
+        engine.marker = topCenter
+        engine.playfield.beginStix(from: topCenter, firstStep: GridPoint(x: topCenter.x, y: 1), mode: .fast)
+        engine.playfield.appendStix(GridPoint(x: topCenter.x, y: 2))
+        engine.playfield.appendStix(GridPoint(x: topCenter.x, y: 3))
+        engine.marker = GridPoint(x: topCenter.x, y: 3)
+
+        // Park Sparx right at top center and let the Fuse burn to death
+        for i in engine.sparxes.indices {
+            engine.sparxes[i].position = topCenter
+            engine.sparxes[i].chasingStixIndex = 1
+        }
+        engine.fuse = FuseState(isActive: true, stixIndex: 10, stallTimer: 2.0)
+        engine.inputDirection = nil
+
+        // Advance simulation: fuse kills player -> dying -> respawn after >1.15s
+        var t = Date()
+        engine.tick(at: t)
+        #expect(engine.phase == .dying)
+        #expect(!engine.fuse.isActive)
+
+        for _ in 0..<35 {
+            t = t.addingTimeInterval(0.04)
+            engine.tick(at: t)
+        }
+
+        #expect(engine.phase == .playing)
+        #expect(!engine.playfield.isDrawing)
+        #expect(!engine.fuse.isActive)
+        #expect(engine.fusePosition == nil)
+        #expect(engine.respawnInvulnerabilityTimer > 0)
+
+        // Every Sparx must be relocated far away from the respawned marker (never on top of it)
+        for sparx in engine.sparxes {
+            let dist = abs(sparx.position.x - engine.marker.x) + abs(sparx.position.y - engine.marker.y)
+            #expect(dist >= 40)
+            #expect(sparx.chasingStixIndex == nil)
+        }
     }
 }

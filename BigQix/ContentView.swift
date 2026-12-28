@@ -12,6 +12,7 @@ struct ContentView: View {
 
     @State private var engine = QixGameEngine()
     @State private var showingSettings = false
+    @State private var showingTutorial = false
 
     var body: some View {
         ZStack {
@@ -35,6 +36,9 @@ struct ContentView: View {
                         syncTopScore()
                         engine.startNewGame()
                     },
+                    onOpenTutorial: {
+                        showingTutorial = true
+                    },
                     onOpenSettings: {
                         showingSettings = true
                     }
@@ -49,6 +53,15 @@ struct ContentView: View {
                     .onTapGesture { showingSettings = false }
                 SettingsSheetView(settings: engine.settings) {
                     showingSettings = false
+                }
+            }
+
+            if showingTutorial {
+                Color.black.opacity(0.68)
+                    .ignoresSafeArea()
+                    .onTapGesture { showingTutorial = false }
+                TutorialSheetView {
+                    showingTutorial = false
                 }
             }
         }
@@ -82,11 +95,12 @@ struct ContentView: View {
             }
 
             // Modals
-            if engine.phase == .paused && !showingSettings {
+            if engine.phase == .paused && !showingSettings && !showingTutorial {
                 Color.black.opacity(0.55).ignoresSafeArea()
                 PauseOverlay(
                     isMuted: engine.isMuted,
                     onToggleMute: { engine.isMuted.toggle() },
+                    onOpenTutorial: { showingTutorial = true },
                     onOpenSettings: { showingSettings = true },
                     onResume: { engine.togglePause() },
                     onRestart: { engine.startNewGame() },

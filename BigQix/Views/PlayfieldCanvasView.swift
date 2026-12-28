@@ -214,6 +214,17 @@ struct PlayfieldCanvasView: View {
             let glowRect = CGRect(x: center.x - r * 1.7, y: center.y - r * 1.7, width: r * 3.4, height: r * 3.4)
             context.fill(Path(ellipseIn: glowRect), with: .color(markerColor.opacity(0.32)))
 
+            if engine.respawnInvulnerabilityTimer > 0 {
+                let shieldPulse = 0.55 + 0.45 * sin(time * 18.0)
+                let sr = r * 2.2
+                let shieldRect = CGRect(x: center.x - sr, y: center.y - sr, width: sr * 2, height: sr * 2)
+                context.stroke(
+                    Path(ellipseIn: shieldRect),
+                    with: .color(Color.cyan.opacity(0.35 + 0.5 * shieldPulse)),
+                    lineWidth: 2.0
+                )
+            }
+
             var diamond = Path()
             diamond.move(to: CGPoint(x: center.x, y: center.y - r))
             diamond.addLine(to: CGPoint(x: center.x + r, y: center.y))

@@ -67,6 +67,7 @@ struct StageClearOverlay: View {
 struct PauseOverlay: View {
     let isMuted: Bool
     let onToggleMute: () -> Void
+    let onOpenTutorial: () -> Void
     let onOpenSettings: () -> Void
     let onResume: () -> Void
     let onRestart: () -> Void
@@ -90,25 +91,22 @@ struct PauseOverlay: View {
                 .buttonStyle(.plain)
 
                 HStack(spacing: 10) {
-                    Button(action: onToggleMute) {
+                    Button(action: onOpenTutorial) {
                         HStack(spacing: 6) {
-                            Image(systemName: isMuted ? "speaker.slash.fill" : "speaker.wave.2.fill")
+                            Image(systemName: "questionmark.circle.fill")
                                 .font(.system(size: 13, weight: .bold))
-                            Text(isMuted ? "MUTED" : "SOUND")
+                            Text("TUTORIAL")
                                 .font(.system(size: 12, weight: .black, design: .monospaced))
                         }
-                        .foregroundStyle(isMuted ? .white.opacity(0.6) : .cyan)
+                        .foregroundStyle(.cyan)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 12)
                         .background(
                             Capsule()
-                                .fill(Color.white.opacity(0.08))
+                                .fill(Color.cyan.opacity(0.12))
                                 .overlay(
                                     Capsule()
-                                        .strokeBorder(
-                                            isMuted ? Color.white.opacity(0.18) : Color.cyan.opacity(0.5),
-                                            lineWidth: 1.2
-                                        )
+                                        .strokeBorder(Color.cyan.opacity(0.55), lineWidth: 1.2)
                                 )
                         )
                     }
@@ -137,30 +135,54 @@ struct PauseOverlay: View {
                 }
 
                 HStack(spacing: 10) {
+                    Button(action: onToggleMute) {
+                        HStack(spacing: 6) {
+                            Image(systemName: isMuted ? "speaker.slash.fill" : "speaker.wave.2.fill")
+                                .font(.system(size: 13, weight: .bold))
+                            Text(isMuted ? "MUTED" : "SOUND")
+                                .font(.system(size: 12, weight: .black, design: .monospaced))
+                        }
+                        .foregroundStyle(isMuted ? .white.opacity(0.6) : .cyan)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 12)
+                        .background(
+                            Capsule()
+                                .fill(Color.white.opacity(0.08))
+                                .overlay(
+                                    Capsule()
+                                        .strokeBorder(
+                                            isMuted ? Color.white.opacity(0.18) : Color.cyan.opacity(0.5),
+                                            lineWidth: 1.2
+                                        )
+                                )
+                        )
+                    }
+                    .buttonStyle(.plain)
+
                     Button(action: onRestart) {
                         Text("RESTART")
-                            .font(.system(size: 13, weight: .bold, design: .monospaced))
+                            .font(.system(size: 12, weight: .black, design: .monospaced))
                             .foregroundStyle(.white)
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 12)
                             .background(Capsule().fill(Color.white.opacity(0.12)))
                     }
                     .buttonStyle(.plain)
-
-                    Button(action: onQuit) {
-                        Text("TITLE")
-                            .font(.system(size: 13, weight: .bold, design: .monospaced))
-                            .foregroundStyle(.white.opacity(0.8))
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 12)
-                            .background(Capsule().fill(Color.white.opacity(0.08)))
-                    }
-                    .buttonStyle(.plain)
                 }
+
+                Button(action: onQuit) {
+                    Text("QUIT TO TITLE")
+                        .font(.system(size: 12, weight: .bold, design: .monospaced))
+                        .foregroundStyle(.white.opacity(0.75))
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 11)
+                        .background(Capsule().fill(Color.white.opacity(0.07)))
+                }
+                .buttonStyle(.plain)
             }
         }
         .padding(24)
-        .frame(maxWidth: 310)
+        .frame(maxWidth: 320)
         .background(overlayCard(accent: .cyan))
     }
 }

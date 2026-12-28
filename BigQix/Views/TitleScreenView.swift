@@ -10,6 +10,7 @@ struct TitleScreenView: View {
     let engine: QixGameEngine
     let highScores: [HighScoreEntry]
     let onStart: () -> Void
+    let onOpenTutorial: () -> Void
     let onOpenSettings: () -> Void
 
     var body: some View {
@@ -52,19 +53,19 @@ struct TitleScreenView: View {
                             .foregroundStyle(.white.opacity(0.75))
                     }
 
-                    // Primary Start CTA + Settings Button
-                    HStack(spacing: 12) {
+                    // Primary Start CTA + Tutorial + Settings Buttons
+                    HStack(spacing: 10) {
                         Button(action: onStart) {
-                            HStack(spacing: 12) {
+                            HStack(spacing: 10) {
                                 Image(systemName: "play.fill")
-                                    .font(.system(size: 18, weight: .black))
+                                    .font(.system(size: 17, weight: .black))
                                 Text("PLAY ARCADE")
-                                    .font(.system(size: 20, weight: .black, design: .monospaced))
-                                    .tracking(1.5)
+                                    .font(.system(size: 18, weight: .black, design: .monospaced))
+                                    .tracking(1.2)
                             }
                             .foregroundStyle(.black)
-                            .padding(.horizontal, 28)
-                            .padding(.vertical, 16)
+                            .padding(.horizontal, 22)
+                            .padding(.vertical, 15)
                             .background(
                                 Capsule()
                                     .fill(
@@ -79,11 +80,11 @@ struct TitleScreenView: View {
                         }
                         .buttonStyle(.plain)
 
-                        Button(action: onOpenSettings) {
-                            Image(systemName: "gearshape.fill")
-                                .font(.system(size: 20, weight: .bold))
+                        Button(action: onOpenTutorial) {
+                            Image(systemName: "questionmark")
+                                .font(.system(size: 19, weight: .black))
                                 .foregroundStyle(.cyan)
-                                .frame(width: 56, height: 56)
+                                .frame(width: 52, height: 52)
                                 .background(
                                     Circle()
                                         .fill(Color.black.opacity(0.65))
@@ -95,6 +96,25 @@ struct TitleScreenView: View {
                                 .shadow(color: .cyan.opacity(0.35), radius: 10)
                         }
                         .buttonStyle(.plain)
+                        .accessibilityLabel("How to Play")
+
+                        Button(action: onOpenSettings) {
+                            Image(systemName: "gearshape.fill")
+                                .font(.system(size: 19, weight: .bold))
+                                .foregroundStyle(.cyan)
+                                .frame(width: 52, height: 52)
+                                .background(
+                                    Circle()
+                                        .fill(Color.black.opacity(0.65))
+                                        .overlay(
+                                            Circle()
+                                                .strokeBorder(Color.cyan.opacity(0.55), lineWidth: 1.5)
+                                        )
+                                )
+                                .shadow(color: .cyan.opacity(0.35), radius: 10)
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel("Settings")
                     }
 
                     // Active Difficulty Mode Pill (tap to open Settings)
@@ -122,25 +142,25 @@ struct TitleScreenView: View {
                     }
                     .buttonStyle(.plain)
 
-                    // 2x2 Balanced Arcade Rules Tiles (no skinny bars!)
+                    // 2x2 Balanced Controls & Rules Tiles (no skinny bars!)
                     LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
                         RuleTile(
-                            icon: "scribble.variable",
-                            title: "FAST / SLOW",
-                            detail: "Defaults to FAST (1×). Tap SLOW for 2× pts — steer off the wall to carve.",
+                            icon: "arrow.up.and.down.and.arrow.left.and.right",
+                            title: "ROLLING DRAG",
+                            detail: "Touch anywhere in the pad, nudge to steer, cut 90° without lifting, lift to stop.",
                             accent: .cyan
                         )
                         RuleTile(
-                            icon: "flame.fill",
-                            title: "THE FUSE",
-                            detail: "Don't stall mid-line or the Fuse burns to your Marker.",
-                            accent: .orange
+                            icon: "scribble.variable",
+                            title: "FAST / SLOW",
+                            detail: "Defaults to FAST (1×). Tap SLOW for 2× pts — steer off the wall to carve 75%.",
+                            accent: Color(red: 1.0, green: 0.36, blue: 0.56)
                         )
                         RuleTile(
-                            icon: "bolt.fill",
-                            title: "SPARX",
-                            detail: "Patrol the edges. Wait too long and Super Sparx hunt your line.",
-                            accent: Color(red: 1.0, green: 0.3, blue: 0.5)
+                            icon: "flame.fill",
+                            title: "FUSE & SPARX",
+                            detail: "Don't stall mid-line (Fuse!) and dodge edge Sparx — Super Sparx hunt your line.",
+                            accent: .orange
                         )
                         RuleTile(
                             icon: "scissors",
@@ -199,6 +219,7 @@ struct TitleScreenView: View {
                     Spacer(minLength: 20)
                 }
             }
+            .appFooter()
         }
     }
 }

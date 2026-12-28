@@ -26,6 +26,7 @@ final class ArcadeSoundEngine {
     private let mediumImpact = UIImpactFeedbackGenerator(style: .medium)
     private let heavyImpact = UIImpactFeedbackGenerator(style: .heavy)
     private let notificationHaptic = UINotificationFeedbackGenerator()
+    private var lastTurnHapticTime: TimeInterval = 0
 
     private init() {
         setupAudio()
@@ -75,8 +76,27 @@ final class ArcadeSoundEngine {
 
     // MARK: - Sound Effects
 
+    func prepareTurnHaptic() {
+        if hapticsEnabled {
+            lightImpact.prepare()
+        }
+    }
+
+    func playControlTurnHaptic() {
+        guard hapticsEnabled else { return }
+        lastTurnHapticTime = ProcessInfo.processInfo.systemUptime
+        lightImpact.impactOccurred(intensity: 0.55)
+        lightImpact.prepare()
+    }
+
     func playTurnTick() {
-        if hapticsEnabled { lightImpact.impactOccurred(intensity: 0.45) }
+        if hapticsEnabled {
+            let now = ProcessInfo.processInfo.systemUptime
+            if now - lastTurnHapticTime > 0.04 {
+                lastTurnHapticTime = now
+                lightImpact.impactOccurred(intensity: 0.45)
+            }
+        }
         playTone(frequency: 520, endFrequency: 620, duration: 0.025, waveform: .square, volume: 0.14)
     }
 

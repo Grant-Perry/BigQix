@@ -40,6 +40,7 @@ final class QixGameEngine {
     var marker: GridPoint = GridPoint(x: gridWidth / 2, y: gridHeight - 1)
     var lastMarkerDirection: CardinalDirection = .up
     var wantsOpenFieldHint: Bool = false
+    var respawnInvulnerabilityTimer: Double = 0
 
     // Entities
     var qixes: [QixEntity] = []
@@ -156,6 +157,8 @@ final class QixGameEngine {
         lastMarkerDirection = .up
         markerAccumulator = 0
         fuse = FuseState()
+        fuseTickAccumulator = 0
+        respawnInvulnerabilityTimer = 0
         floatingScores.removeAll()
         particles.removeAll()
         screenShake = 0
@@ -242,6 +245,9 @@ final class QixGameEngine {
     }
 
     private func updatePlaying(dt: Double) {
+        if respawnInvulnerabilityTimer > 0 {
+            respawnInvulnerabilityTimer = max(0, respawnInvulnerabilityTimer - dt)
+        }
         updateMarker(dt: dt)
         updateQixes(dt: dt, checkCollisions: true)
         if phase != .playing { return }
@@ -258,19 +264,26 @@ final class QixGameEngine {
             if lives <= 0 {
                 phase = .gameOver
             } else {
-                // Respawn safely at the stix origin (or bottom center if border death)
+                // Respawn safely at the stix origin (or nearest active border if border death)
                 if let origin = playfield.cancelStix(), playfield.isActiveBorder(origin) {
                     marker = origin
                 } else {
                     marker = playfield.nearestActiveBorder(from: marker)
                 }
                 fuse = FuseState()
-                // Push any Sparx too close to respawn away to top center
+                fuseTickAccumulator = 0
+                markerAccumulator = 0
+                postCaptureDrawCooldown = 0
+                respawnInvulnerabilityTimer = 1.6
+
+                // Clear any Stix chase and relocate Sparx too close to the respawn point to the farthest active border.
+                let safePoint = safeSparxPoint(awayFrom: marker)
                 for i in sparxes.indices {
+                    sparxes[i].chasingStixIndex = nil
+                    sparxes[i].moveAccumulator = 0
                     let dist = abs(sparxes[i].position.x - marker.x) + abs(sparxes[i].position.y - marker.y)
-                    if dist < 24 {
-                        sparxes[i].position = playfield.nearestActiveBorder(from: GridPoint(x: Self.gridWidth / 2, y: 0))
-                        sparxes[i].chasingStixIndex = nil
+                    if dist < 40 {
+                        sparxes[i].position = safePoint
                     }
                 }
                 phase = .playing
@@ -359,10 +372,12 @@ final class QixGameEngine {
                     return
                 }
                 wantsOpenFieldHint = false
+                respawnInvulnerabilityTimer = 0
                 playfield.beginStix(from: marker, firstStep: next, mode: mode)
                 marker = next
                 lastMarkerDirection = dir
                 fuse = FuseState()
+                fuseTickAccumulator = 0
                 ArcadeSoundEngine.shared.playDrawStep(isSlow: mode == .slow, stixLength: 1)
                 return
             }
@@ -677,6 +692,8 @@ final class QixGameEngine {
             if fuse.stallTimer >= gracePeriod {
                 fuse.isActive = true
             }
+        } else {
+            fuse.stallTimer = 0
         }
 
         if fuse.isActive && isStalled {
@@ -737,7 +754,7 @@ final class QixGameEngine {
 
             let maxSparx = isSissyMode ? 6 : 8
             if sparxes.count < maxSparx {
-                let spawnPoint = playfield.nearestActiveBorder(from: GridPoint(x: Self.gridWidth / 2, y: 0))
+                let spawnPoint = safeSparxPoint(awayFrom: marker)
                 sparxes.append(SparxEntity(position: spawnPoint, direction: .right, clockwise: true, isSuper: superSparxActive))
                 sparxes.append(SparxEntity(position: spawnPoint, direction: .left, clockwise: false, isSuper: superSparxActive))
                 ArcadeSoundEngine.shared.playSparxSpawn(isSuper: superSparxActive)
@@ -782,14 +799,42 @@ final class QixGameEngine {
                     }
                 }
 
-                // Collision check against Marker
-                let dist = abs(sparxes[i].position.x - marker.x) + abs(sparxes[i].position.y - marker.y)
-                if dist <= 2 {
-                    triggerDeath(reason: sparxes[i].isSuper ? "SUPER SPARX!" : "SPARX HIT!")
-                    return
+                // Collision check against Marker (skip while post-respawn border shield is active)
+                if respawnInvulnerabilityTimer <= 0 {
+                    let dist = abs(sparxes[i].position.x - marker.x) + abs(sparxes[i].position.y - marker.y)
+                    if dist <= 2 {
+                        triggerDeath(reason: sparxes[i].isSuper ? "SUPER SPARX!" : "SPARX HIT!")
+                        return
+                    }
                 }
             }
         }
+    }
+
+    /// Picks an active border cell farthest from `target` so Sparx never spawn or teleport onto the player.
+    private func safeSparxPoint(awayFrom target: GridPoint) -> GridPoint {
+        let candidates = [
+            GridPoint(x: Self.gridWidth / 2, y: 0),
+            GridPoint(x: Self.gridWidth / 2, y: Self.gridHeight - 1),
+            GridPoint(x: 0, y: Self.gridHeight / 2),
+            GridPoint(x: Self.gridWidth - 1, y: Self.gridHeight / 2),
+            GridPoint(x: 0, y: 0),
+            GridPoint(x: Self.gridWidth - 1, y: 0),
+            GridPoint(x: 0, y: Self.gridHeight - 1),
+            GridPoint(x: Self.gridWidth - 1, y: Self.gridHeight - 1)
+        ]
+
+        var best = playfield.nearestActiveBorder(from: candidates[0])
+        var bestDist = abs(best.x - target.x) + abs(best.y - target.y)
+        for candidate in candidates.dropFirst() {
+            let snapped = playfield.nearestActiveBorder(from: candidate)
+            let dist = abs(snapped.x - target.x) + abs(snapped.y - target.y)
+            if dist > bestDist {
+                best = snapped
+                bestDist = dist
+            }
+        }
+        return best
     }
 
     // MARK: - Death & FX
@@ -798,6 +843,9 @@ final class QixGameEngine {
         lives -= 1
         phase = .dying
         deathTimer = 1.15
+        fuse = FuseState()
+        fuseTickAccumulator = 0
+        inputDirection = nil
         screenShake = 14
         flashIntensity = 0.85
         ArcadeSoundEngine.shared.playDeath()
